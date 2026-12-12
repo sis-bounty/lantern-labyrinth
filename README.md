@@ -4,8 +4,9 @@
 [![rank](https://make.fun/badge/best-maze-game-20261212-1200/sis-bounty/lantern-labyrinth/rank.svg)](https://make.fun/c/best-maze-game-20261212-1200)
 [![reward](https://make.fun/badge/best-maze-game-20261212-1200/sis-bounty/lantern-labyrinth/reward.svg)](https://make.fun/c/best-maze-game-20261212-1200)
 
-A lantern-lit maze game for the browser. Carry your lantern through five
-deepening labyrinths, gather gems, and reach the glowing EXIT portal.
+A lantern-lit maze game for the browser. Carry your lantern through ten
+deepening labyrinths — from Ember Hollow to the Lantern Throne — gather
+gems, and reach the glowing EXIT portal.
 Your explored map fills in as you walk, and every run is timed and counted
 in steps, so a wrong turn costs you.
 
