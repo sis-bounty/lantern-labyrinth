@@ -2,15 +2,15 @@
 export const LEVELS = [
   { name: "Ember Hollow", cols: 15, rows: 11, gems: 5, oil: 3, par: 45 },
   { name: "Mossdeep Turns", cols: 19, rows: 13, gems: 7, oil: 3, par: 70 },
-  { name: "The Sunken Stair", cols: 23, rows: 15, gems: 9, oil: 4, par: 100 },
+  { name: "Sapphire Caverns", cols: 23, rows: 15, gems: 6, oil: 4, par: 100 },
   { name: "Crystal Dark", cols: 27, rows: 17, gems: 11, oil: 4, par: 140 },
   { name: "Heart of the Hill", cols: 31, rows: 19, gems: 13, oil: 5, par: 190 },
 ];
 export const PALETTE = {
-  ink: "#0b1026", panel: "#141b3d", panelEdge: "#2b3670",
-  wall: "#3d4a9e", wallTop: "#6f7fe0", floor: "#1a2150", floorSeen: "#232c66",
-  trail: "#ffd166", exit: "#2ee6a8", gem: "#ff5d8f", oil: "#ffb703",
-  text: "#f4f6ff", muted: "#aab4e8",
+  ink: "#04121e", panel: "#0a1e30", panelEdge: "#2dd4bf",
+  wall: "#0d4048", wallTop: "#2a9d8f", floor: "#b57f38", floorSeen: "#d9a95c",
+  trail: "#fbbf24", exit: "#67e8f9", gem: "#38bdf8", oil: "#f59e0b",
+  text: "#f8fafc", muted: "#99f6e4",
 };
 export function mulberry32(seed) {
   let a = seed >>> 0;
