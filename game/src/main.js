@@ -707,7 +707,7 @@ function draw(now) {
   ctx.fillStyle = "#fde68a"; ctx.font = "600 19px Georgia, serif"; ctx.textAlign = "center";
   ctx.fillText(`💡 ${state.message}`, W / 2, 689);
   ctx.fillStyle = "#99f6e4"; ctx.font = "700 16px Georgia, serif"; ctx.textAlign = "right";
-  ctx.fillText("WASD / arrows · click to walk · R new · 1–5 level", W - 40, 688);
+  ctx.fillText("WASD / arrows · click to walk · R new · 1–9,0 level", W - 40, 688);
   ctx.textAlign = "left";
 
   if (state.won) drawWin(now);
@@ -812,12 +812,12 @@ window.addEventListener("keydown", (ev) => {
   else if (k === "r") startLevel(state.level, (Math.random() * 1e9) | 0);
   else if (k === "m") audio.toggle();
   else if (k === "enter" && state.won) nextLevel();
-  else if (["1", "2", "3", "4", "5"].includes(k)) startLevel(Number(k) - 1, state.seed);
+  else if (/^[0-9]$/.test(k)) startLevel(k === "0" ? 9 : Number(k) - 1, state.seed);
 });
 
 // Deterministic screenshot scenes: ?shot=play|hint|win|deep&seed=7
 function stageShot(name, seed) {
-  const level = name === "deep" ? 3 : name === "win" ? 1 : name === "play" ? 2 : 0;
+  const level = name === "deep" ? 6 : name === "win" ? 1 : name === "play" ? 2 : 0;
   startLevel(level, seed);
   const path = findPath(state.maze, state.player, state.exit);
   const walk = name === "win" ? path.length - 1 : Math.floor(path.length * (name === "deep" ? 0.55 : name === "play" ? 0.62 : 0.42));
@@ -858,7 +858,7 @@ function stageShot(name, seed) {
   }
   if (name === "win") { state.won = true; state.running = false; }
   if (name === "play") state.message = "Hint: Follow the warm glowing path to the portal";
-  if (name === "deep") state.message = "Crystal Dark — oil drains, wrong turns cost light";
+  if (name === "deep") state.message = "Violet Deep — wrong turns cost light";
 }
 
 const shot = params.get("shot");

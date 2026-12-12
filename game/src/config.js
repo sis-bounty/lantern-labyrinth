@@ -1,10 +1,15 @@
 // Lantern Labyrinth — level table and palette.
 export const LEVELS = [
   { name: "Ember Hollow", cols: 15, rows: 11, gems: 5, oil: 3, par: 45 },
-  { name: "Mossdeep Turns", cols: 19, rows: 13, gems: 7, oil: 3, par: 70 },
-  { name: "Sapphire Caverns", cols: 23, rows: 15, gems: 6, oil: 4, par: 100 },
-  { name: "Crystal Dark", cols: 27, rows: 17, gems: 11, oil: 4, par: 140 },
-  { name: "Heart of the Hill", cols: 31, rows: 19, gems: 13, oil: 5, par: 190 },
+  { name: "Mossdeep Turns", cols: 17, rows: 12, gems: 6, oil: 3, par: 60 },
+  { name: "Sapphire Caverns", cols: 19, rows: 13, gems: 7, oil: 4, par: 75 },
+  { name: "Crystal Dark", cols: 21, rows: 14, gems: 8, oil: 4, par: 90 },
+  { name: "Heart of the Hill", cols: 23, rows: 15, gems: 9, oil: 4, par: 110 },
+  { name: "Amber Warrens", cols: 25, rows: 16, gems: 10, oil: 5, par: 130 },
+  { name: "Violet Deep", cols: 27, rows: 17, gems: 11, oil: 5, par: 150 },
+  { name: "Moonstone Maze", cols: 31, rows: 19, gems: 13, oil: 5, par: 190 },
+  { name: "Obsidian Spiral", cols: 35, rows: 21, gems: 15, oil: 6, par: 230 },
+  { name: "Lantern Throne", cols: 39, rows: 23, gems: 17, oil: 6, par: 280 },
 ];
 export const PALETTE = {
   ink: "#04121e", panel: "#0a1e30", panelEdge: "#2dd4bf",
