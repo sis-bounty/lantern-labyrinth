@@ -13,7 +13,7 @@ export const LEVELS = [
 ];
 export const PALETTE = {
   ink: "#04121e", panel: "#0a1e30", panelEdge: "#2dd4bf",
-  wall: "#0d4048", wallTop: "#2a9d8f", floor: "#b57f38", floorSeen: "#d9a95c",
+  wall: "#0b4a52", wallTop: "#35c4b5", floor: "#cf9a4e", floorSeen: "#ecc078",
   trail: "#fbbf24", exit: "#67e8f9", gem: "#38bdf8", oil: "#f59e0b",
   text: "#f8fafc", muted: "#99f6e4",
 };
