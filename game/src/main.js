@@ -370,18 +370,22 @@ function drawPortal(g, now) {
   }
   ctx.strokeStyle = "rgba(224,242,254,.95)"; ctx.lineWidth = 2.6;
   ctx.beginPath(); ctx.ellipse(ex, ey, rw * 0.84, rh * 0.92, 0, 0, 7); ctx.stroke();
-  // EXIT sign
-  ctx.textAlign = "center";
-  ctx.font = `900 ${Math.max(15, s * 0.52)}px Georgia, serif`;
-  ctx.shadowColor = "rgba(251,191,36,.95)"; ctx.shadowBlur = 14;
-  const signY = ey + rh + s * 0.62;
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "rgba(30,16,64,.88)";
-  rr(ex - s * 0.95, signY - s * 0.52, s * 1.9, s * 0.66, s * 0.3); ctx.fill();
+  // EXIT sign: pill sized from measured text so letters never touch the edge
+  const signFont = Math.max(14, s * 0.46);
+  ctx.font = `900 ${signFont}px Georgia, serif`;
+  const signTextW = ctx.measureText("EXIT").width;
+  const signPadX = Math.max(14, s * 0.34), signPadY = Math.max(6, s * 0.16);
+  const signW = signTextW + signPadX * 2, signH = signFont + signPadY * 2;
+  const signCx = Math.max(g.x + signW / 2 + 4,
+    Math.min(g.x + state.maze.cols * s - signW / 2 - 4, ex));
+  const signCy = ey + rh + s * 0.34 + signH / 2;
+  ctx.fillStyle = "rgba(30,16,64,.92)";
+  rr(signCx - signW / 2, signCy - signH / 2, signW, signH, signH / 2); ctx.fill();
   ctx.strokeStyle = "rgba(253,224,71,.95)"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "#fde68a";
-  ctx.fillText("EXIT →", ex, signY);
-  ctx.shadowBlur = 0; ctx.textAlign = "left";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("EXIT", signCx, signCy + 1);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
 }
 
 // Hooded little explorer with backpack, staff and glowing lantern, drawn in code.
@@ -582,9 +586,16 @@ function drawSidePanel(now, exploredPct) {
   ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(exx, exy, 26, 0, 7); ctx.fill();
   ctx.strokeStyle = "#a5f3fc"; ctx.lineWidth = 2.4;
   ctx.beginPath(); ctx.ellipse(exx, exy, 9, 13, 0, 0, 7); ctx.stroke();
-  ctx.fillStyle = "#fde68a"; ctx.font = "800 12px Georgia, serif"; ctx.textAlign = "center";
-  ctx.fillText("EXIT →", exx, exy > my + mh - 52 ? exy - 22 : exy + 30);
-  ctx.textAlign = "left";
+  ctx.font = "800 11px Georgia, serif";
+  const mapLabelW = ctx.measureText("EXIT").width + 16, mapLabelH = 17;
+  const mapLabelCx = Math.max(mx + mapLabelW / 2 + 3, Math.min(mx + mw - mapLabelW / 2 - 3, exx));
+  const mapLabelCy = exy > my + mh - 52 ? exy - 24 : exy + 26;
+  ctx.fillStyle = "rgba(30,16,64,.92)";
+  rr(mapLabelCx - mapLabelW / 2, mapLabelCy - mapLabelH / 2, mapLabelW, mapLabelH, mapLabelH / 2); ctx.fill();
+  ctx.strokeStyle = "rgba(253,224,71,.9)"; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = "#fde68a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("EXIT", mapLabelCx, mapLabelCy + 0.5);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   // player marker with lantern glow
   const [ppx, ppy] = [mx + (state.px + 0.5) * cw, my + (state.py + 0.5) * ch];
   const pg = ctx.createRadialGradient(ppx, ppy, 1, ppx, ppy, 20);
