@@ -325,8 +325,8 @@ function drawWalls(g) {
 // Swirling purple/cyan portal arch with EXIT sign, the concept's centerpiece.
 function drawPortal(g, now) {
   const s = g.cell, pulse = 1 + Math.sin(now / 300) * 0.05;
-  const ex = Math.max(g.x + s * 1.2, Math.min(g.x + state.maze.cols * s - s * 1.2, g.x + (state.exit.x + 0.5) * s));
-  const ey = Math.max(g.y + s * 1.25, Math.min(g.y + state.maze.rows * s - s * 1.55, g.y + (state.exit.y + 0.5) * s));
+  const ex = Math.max(g.x + s * 1.45, Math.min(g.x + state.maze.cols * s - s * 1.45, g.x + (state.exit.x + 0.5) * s));
+  const ey = Math.max(g.y + s * 1.45, Math.min(g.y + state.maze.rows * s - s * 2.65, g.y + (state.exit.y + 0.5) * s));
   const rw = s * 0.92 * pulse, rh = s * 1.3 * pulse;
   const glow = ctx.createRadialGradient(ex, ey, 2, ex, ey, s * 2.3);
   glow.addColorStop(0, "rgba(168,85,247,.75)");
@@ -374,8 +374,13 @@ function drawPortal(g, now) {
   ctx.textAlign = "center";
   ctx.font = `900 ${Math.max(15, s * 0.52)}px Georgia, serif`;
   ctx.shadowColor = "rgba(251,191,36,.95)"; ctx.shadowBlur = 14;
+  const signY = ey + rh + s * 0.62;
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "rgba(30,16,64,.88)";
+  rr(ex - s * 0.95, signY - s * 0.52, s * 1.9, s * 0.66, s * 0.3); ctx.fill();
+  ctx.strokeStyle = "rgba(253,224,71,.95)"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "#fde68a";
-  ctx.fillText("EXIT →", ex, ey + rh + s * 0.62);
+  ctx.fillText("EXIT →", ex, signY);
   ctx.shadowBlur = 0; ctx.textAlign = "left";
 }
 
@@ -384,13 +389,13 @@ function drawPlayer(g, now) {
   const bump = now - state.bumpAt < 160 ? Math.sin((now - state.bumpAt) / 16) * 2 : 0;
   const cx = g.x + (state.px + 0.5) * g.cell + bump;
   const groundY = g.y + (state.py + 0.88) * g.cell;
-  const s = g.cell * 1.62; // sprite height unit
+  const s = g.cell * 1.92; // sprite height unit, large and readable at a glance
   const walking = !!state.moving;
   const bob = walking ? Math.abs(Math.sin(now / 90)) * s * 0.05 : Math.sin(now / 600) * s * 0.015;
   const topY = groundY - s - bob;
   // warm lantern light pool
   const halo = ctx.createRadialGradient(cx, groundY - s * 0.45, 2, cx, groundY - s * 0.45, g.cell * 2.1);
-  halo.addColorStop(0, "rgba(255,214,110,.55)");
+  halo.addColorStop(0, "rgba(255,224,140,.72)");
   halo.addColorStop(0.55, "rgba(255,180,60,.22)");
   halo.addColorStop(1, "rgba(255,180,60,0)");
   ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, groundY - s * 0.45, g.cell * 2.1, 0, 7); ctx.fill();
@@ -568,15 +573,17 @@ function drawSidePanel(now, exploredPct) {
     ctx.fillStyle = "#67e8f9";
     ctx.beginPath(); ctx.arc(gx, gy, 3.2, 0, 7); ctx.fill();
   }
-  // exit portal on map
-  const [exx, exy] = mc(state.exit);
+  // exit portal on map, clamped so marker + label never clip or overlap text below
+  const [rawExx, rawExy] = mc(state.exit);
+  const exx = Math.max(mx + 30, Math.min(mx + mw - 30, rawExx));
+  const exy = Math.max(my + 24, Math.min(my + mh - 24, rawExy));
   const mg = ctx.createRadialGradient(exx, exy, 1, exx, exy, 26);
   mg.addColorStop(0, "rgba(103,232,249,.9)"); mg.addColorStop(1, "rgba(103,232,249,0)");
   ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(exx, exy, 26, 0, 7); ctx.fill();
   ctx.strokeStyle = "#a5f3fc"; ctx.lineWidth = 2.4;
   ctx.beginPath(); ctx.ellipse(exx, exy, 9, 13, 0, 0, 7); ctx.stroke();
   ctx.fillStyle = "#fde68a"; ctx.font = "800 12px Georgia, serif"; ctx.textAlign = "center";
-  ctx.fillText("EXIT →", exx, exy + 30);
+  ctx.fillText("EXIT →", exx, exy > my + mh - 52 ? exy - 22 : exy + 30);
   ctx.textAlign = "left";
   // player marker with lantern glow
   const [ppx, ppy] = [mx + (state.px + 0.5) * cw, my + (state.py + 0.5) * ch];
@@ -654,7 +661,7 @@ function draw(now) {
   drawFloor(g, now);
   // golden breadcrumb trail
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  for (const [lw, col] of [[g.cell * 0.3, "rgba(245,158,11,.4)"], [g.cell * 0.16, "rgba(251,191,36,.95)"], [g.cell * 0.07, "#fef3c7"]]) {
+  for (const [lw, col] of [[g.cell * 0.2, "rgba(245,158,11,.32)"], [g.cell * 0.1, "rgba(251,191,36,.9)"], [g.cell * 0.045, "#fff7d6"]]) {
     ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, lw);
     ctx.beginPath();
     state.trail.forEach((p, i) => {
@@ -694,7 +701,7 @@ function draw(now) {
   ctx.globalAlpha = 1;
   // vignette
   const vg = ctx.createRadialGradient(444, 376, 260, 444, 376, 620);
-  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(2,8,14,.5)");
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(2,8,14,.28)");
   ctx.fillStyle = vg; ctx.fillRect(24, 116, 840, 520);
   ctx.restore();
 
@@ -817,10 +824,10 @@ window.addEventListener("keydown", (ev) => {
 
 // Deterministic screenshot scenes: ?shot=play|hint|win|deep&seed=7
 function stageShot(name, seed) {
-  const level = name === "deep" ? 6 : name === "win" ? 1 : name === "play" ? 2 : 0;
+  const level = name === "deep" ? 6 : name === "win" ? 1 : name === "hint" ? 2 : 0;
   startLevel(level, seed);
   const path = findPath(state.maze, state.player, state.exit);
-  const walk = name === "win" ? path.length - 1 : Math.floor(path.length * (name === "deep" ? 0.55 : name === "play" ? 0.62 : 0.42));
+  const walk = name === "win" ? path.length - 1 : Math.floor(path.length * (name === "deep" ? 0.55 : name === "play" ? 0.55 : 0.42));
   for (let i = 1; i <= walk; i++) {
     state.player = path[i];
     state.steps++;
@@ -842,12 +849,12 @@ function stageShot(name, seed) {
   }
   if (name === "play") {
     for (const gem of state.gems) {
-      if (state.gemsGot >= 4) break;
+      if (state.gemsGot >= 3) break;
       if (!gem.got) { gem.got = true; state.gemsGot++; }
     }
   }
   state.px = state.player.x; state.py = state.player.y;
-  state.elapsed = name === "win" ? 58 : name === "play" ? 42 : 35;
+  state.elapsed = name === "win" ? 58 : name === "play" ? 31 : 35;
   state.startedAt = performance.now() - state.elapsed * 1000;
   state.oilLevel = 68;
   state.totalScore = name === "win" ? 1840 : 0;
